@@ -247,6 +247,8 @@ if ($Mode -eq "result") {
   [IO.File]::WriteAllText((Join-Path $wk ("結果_" + $Date + ".md")), $md.ToString(), (New-Object Text.UTF8Encoding($true)))
   Log ("答え合わせ：{0}レース → weekend\結果_{1}.md" -f $n, $Date)
   Push-Sync $Date
+  # AI の予想（発走前に保存した分）との比較表を作り直す
+  try { & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root "ai_predict.ps1") -Mode report | Out-Null } catch { Log ("AI比較の表でエラー：" + $_.Exception.Message) }
   # 3案の並行記録（2026-11-28 から）：その日の最後の回（19時以降）に、レース後のデータで記録する
   if ((Get-Date).Hour -ge 19 -and $Date -ge "20261128") {
     $m7 = Join-Path $root "model7_forward.ps1"
