@@ -118,70 +118,121 @@ if ($Mode -eq "save") {
 }
 
 # ================= 比較の表 =================
+# ハヤトの記録（Cloudflare の /keiba-view）を読む。読めた分は weekend\ai\hayato に控える（180日で消えるため）。
+$hayDir = Join-Path $aiDir "hayato"; New-Item -ItemType Directory -Force $hayDir | Out-Null
+$hayNote = ""
+try {
+  $um = [regex]::Match([IO.File]::ReadAllText((Join-Path $wk "sync.txt"), $utf8), 'https?://[A-Za-z0-9\-]+\.[A-Za-z0-9.\-]+(?::\d+)?')
+  if (-not $um.Success) { throw "weekend\sync.txt に中継の URL がありません" }
+  $uri = $um.Value + "/keiba-view"
+  function Get-View($body) {
+    $r = Invoke-WebRequest -Uri $uri -Method Post -UseBasicParsing -TimeoutSec 30 -ContentType "application/json" -Headers @{ Origin = "https://ryoun0307.github.io" } -Body ($body | ConvertTo-Json -Compress)
+    return $utf8.GetString($r.RawContentStream.ToArray())
+  }
+  foreach ($d in @((Get-View @{ action = "dates" } | ConvertFrom-Json).dates)) {
+    if ("$d" -notmatch '^\d{8}$') { continue }
+    [IO.File]::WriteAllText((Join-Path $hayDir "$d.json"), (Get-View @{ action = "get"; date = "$d" }), $utf8)
+  }
+} catch { $hayNote = "（今回はハヤトの記録を読めなかったので、前に控えた分で作っています：$($_.Exception.Message)）" }
+
+function Horse-Num([string]$s) { $m = [regex]::Match($s.Normalize([Text.NormalizationForm]::FormKC), '\d+'); if ($m.Success) { return [int]$m.Value } else { return $null } }
+function Get-Answer([string]$race) {
+  $af = Join-Path $root ("data\weekend\a\" + $race + ".json")
+  if (-not (Test-Path $af)) { return $null }
+  $a = Read-Json $af
+  if (-not @($a.results | Where-Object { "$($_.finish)" -eq "1" }).Count) { return $null }
+  return $a
+}
+function Get-Score($a, [int]$h, $aite) {
+  $fv = 99; foreach ($x in $a.results) { if ("$($x.number)" -eq "$h" -and "$($x.finish)" -match '^\d+$') { $fv = [int]$x.finish } }
+  $tan = 0; foreach ($l in @($a.payouts.tansho)) { if ("$($l.combo)" -eq "$h") { $tan += [int]$l.yen } }
+  $fuk = 0; foreach ($l in @($a.payouts.fukusho)) { if ("$($l.combo)" -eq "$h") { $fuk += [int]$l.yen } }
+  $um = 0; $three = @($aite | Where-Object { $_ } | Select-Object -First 3)
+  foreach ($x in $three) {
+    $c = (@($h, [int]$x) | Sort-Object) -join "-"
+    foreach ($l in @($a.payouts.umaren)) { if (((@("$($l.combo)" -split '-' | ForEach-Object { [int]$_ } | Sort-Object)) -join "-") -eq $c) { $um += [int]$l.yen } }
+  }
+  return @{ h = $h; fin = $fv; tan = $tan; fuk = $fuk; um = $um; bets = $three.Count }
+}
+function Fin-Text($s) { if ($s.fin -eq 99) { return "着外" } else { return "{0}着" -f $s.fin } }
+
+# 自動で記録した AI の予想
 $rows = @(); $waiting = 0
 foreach ($f in Get-ChildItem $aiDir -Filter *.json | Sort-Object Name) {
   $o = Read-Json $f.FullName
-  $af = Join-Path $root ("data\weekend\a\" + $f.Name)
-  if (-not (Test-Path $af)) { $waiting++; continue }
   if (-not $o.system) { continue }
-  $a = Read-Json $af
-  $fin = @{}; foreach ($x in $a.results) { $fin["$($x.number)"] = "$($x.finish)" }
-  if (-not @($a.results | Where-Object { "$($_.finish)" -eq "1" }).Count) { $waiting++; continue }
+  $a = Get-Answer $o.race
+  if (-not $a) { $waiting++; continue }
   $pop = @($o.pop_order)
-  $picks = [ordered]@{
-    sys = @{ h = [int]$o.system.honmei; a = @($o.system.aite) }
-    ai  = @{ h = [int]$o.ai.honmei; a = @($o.ai.aite | Select-Object -First 3) }
-    pop = @{ h = [int]$pop[0]; a = @($pop | Select-Object -Skip 1 -First 3) }
+  $rows += [pscustomobject]@{ race = $o.race; name = $o.name; stage = $o.stage; why = "$($o.ai.changed)"
+    sys = (Get-Score $a ([int]$o.system.honmei) $o.system.aite)
+    pick = (Get-Score $a ([int]$o.ai.honmei) $o.ai.aite)
+    pop = (Get-Score $a ([int]$pop[0]) ($pop | Select-Object -Skip 1)) }
+}
+
+# ハヤトの予想（発走前に保存されたものだけ。最終があれば最終、なければ仮）
+$hrows = @(); $hwaiting = 0; $late = 0
+foreach ($f in Get-ChildItem $hayDir -Filter *.json | Sort-Object Name) {
+  $day = Read-Json $f.FullName
+  if (-not $day.races) { continue }
+  foreach ($prop in $day.races.PSObject.Properties) {
+    $venue, $rno = $prop.Name -split '_'
+    $race = "{0}_{1}_{2:00}" -f $f.BaseName, $venue, [int]$rno
+    $pf = Join-Path $wk ("pred\" + $race + ".json")
+    if (-not (Test-Path $pf)) { continue }
+    $p = Read-Json $pf
+    if (-not $p.start) { continue }
+    $start = [datetime]::ParseExact($f.BaseName + " " + $p.start, "yyyyMMdd H:mm", [Globalization.CultureInfo]::InvariantCulture)
+    $v = $null
+    foreach ($c in @($prop.Value.final, $prop.Value.provisional)) { if (-not $v -and $c -and ([datetime]::Parse($c.at)) -lt $start) { $v = $c } }
+    if (-not $v) { $late++; continue }
+    $hn = Horse-Num $v.honmei; if ($null -eq $hn) { continue }
+    $a = Get-Answer $race
+    if (-not $a) { $hwaiting++; continue }
+    $pop = @($p.pop_order)
+    $hrows += [pscustomobject]@{ race = $race; name = $p.name; stage = $v.stage; why = $(if ($v.reason) { "$($v.reason)" } else { "$($v.summary)" })
+      sys = (Get-Score $a ([int]$p.honmei.num) @($p.aite | ForEach-Object { $_.num }))
+      pick = (Get-Score $a $hn @($v.aite | ForEach-Object { Horse-Num $_ }))
+      pop = (Get-Score $a ([int]$pop[0]) ($pop | Select-Object -Skip 1)) }
   }
-  $row = @{ race = $o.race; name = $o.name; stage = $o.stage; o = $o }
-  foreach ($k in $picks.Keys) {
-    $h = $picks[$k].h
-    $fv = 99; if ("$($fin["$h"])" -match '^\d+$') { $fv = [int]$fin["$h"] }
-    $tan = 0; foreach ($l in @($a.payouts.tansho)) { if ("$($l.combo)" -eq "$h") { $tan += [int]$l.yen } }
-    $fuk = 0; foreach ($l in @($a.payouts.fukusho)) { if ("$($l.combo)" -eq "$h") { $fuk += [int]$l.yen } }
-    $um = 0
-    foreach ($x in $picks[$k].a) {
-      $c = (@([int]$h, [int]$x) | Sort-Object) -join "-"
-      foreach ($l in @($a.payouts.umaren)) { if (((@("$($l.combo)" -split '-' | ForEach-Object { [int]$_ } | Sort-Object)) -join "-") -eq $c) { $um += [int]$l.yen } }
-    }
-    $row[$k] = @{ h = $h; fin = $fv; tan = $tan; fuk = $fuk; um = $um; bets = @($picks[$k].a).Count }
-  }
-  $rows += [pscustomobject]$row
 }
 
 $md = New-Object Text.StringBuilder
 function Add-Line([string]$s) { [void]$md.AppendLine($s) }
-function Add-Table($set) {
+function Add-Table($set, [string]$label) {
   Add-Line "| 方法 | 本命が1着 | 本命が3着以内 | 馬連流し的中 | 単勝の回収率 | 複勝の回収率 | 馬連流しの回収率 |"
   Add-Line "|---|---|---|---|---|---|---|"
   $n = @($set).Count
-  foreach ($k in @("sys", "ai", "pop")) {
-    $label = @{ sys = "システムだけ"; ai = "AIが見直した後"; pop = "1番人気" }[$k]
+  foreach ($k in @("sys", "pick", "pop")) {
+    $name = @{ sys = "システムだけ"; pick = $label; pop = "1番人気" }[$k]
     $v = @($set | ForEach-Object { $_.$k })
     $w1 = @($v | Where-Object { $_.fin -eq 1 }).Count; $w3 = @($v | Where-Object { $_.fin -le 3 }).Count; $u = @($v | Where-Object { $_.um -gt 0 }).Count
     $tan = 0; $fuk = 0; $um = 0; $bets = 0; foreach ($x in $v) { $tan += $x.tan; $fuk += $x.fuk; $um += $x.um; $bets += $x.bets }
-    Add-Line ("| {0} | {1}/{7} | {2}/{7} | {3}/{7} | {4:0}% | {5:0}% | {6:0}% |" -f $label, $w1, $w3, $u, ($tan / $n), ($fuk / $n), ($um / [math]::Max(1, $bets)), $n)
+    Add-Line ("| {0} | {1}/{7} | {2}/{7} | {3}/{7} | {4:0}% | {5:0}% | {6:0}% |" -f $name, $w1, $w3, $u, ($tan / $n), ($fuk / $n), ($um / [math]::Max(1, $bets)), $n)
   }
 }
-Add-Line "# AIの予想の記録（発走前に保存したもの）"
-Add-Line ""
-Add-Line "システムだけ＝PCの自動予想／AIが見直した後＝システムを土台にAIが決めた予想／1番人気＝AIが予想した時点の人気。馬連流しは本命から相手（最大3頭）へ。"
-Add-Line "レース数が少ないうちは、偶然で大きく上下します。"
-Add-Line ""
-Add-Line ("答え合わせ済み {0}レース／結果待ち {1}レース" -f $rows.Count, $waiting)
-if ($rows.Count) {
-  Add-Line ""; Add-Line "## 全体"; Add-Table $rows
-  $chg = @($rows | Where-Object { $_.ai.h -ne $_.sys.h })
-  Add-Line ""; Add-Line ("## AIが本命を変えたレースだけ（{0}レース）" -f $chg.Count)
-  if ($chg.Count) { Add-Table $chg } else { Add-Line "まだありません。" }
+function Add-Section([string]$title, [string]$label, $set, [int]$wait) {
+  $set = @($set)
+  Add-Line ""; Add-Line "# $title"
+  Add-Line ""; Add-Line ("答え合わせ済み {0}レース／結果待ち {1}レース" -f $set.Count, $wait)
+  if (-not $set.Count) { return }
+  Add-Line ""; Add-Line "## 全体"; Add-Table $set $label
+  $chg = @($set | Where-Object { $_.pick.h -ne $_.sys.h })
+  Add-Line ""; Add-Line ("## 本命をシステムから変えたレースだけ（{0}レース）" -f $chg.Count)
+  if ($chg.Count) { Add-Table $chg $label } else { Add-Line "まだありません。" }
   Add-Line ""; Add-Line "## レースごと"
-  Add-Line "| レース | 段階 | システムの本命（着順） | AIの本命（着順） | AIが変えた理由 |"
+  Add-Line "| レース | 段階 | システムの本命（着順） | $label の本命（着順） | 理由 |"
   Add-Line "|---|---|---|---|---|"
-  foreach ($r in $rows) {
-    $s = if ($r.sys.fin -eq 99) { "着外" } else { "{0}着" -f $r.sys.fin }
-    $i = if ($r.ai.fin -eq 99) { "着外" } else { "{0}着" -f $r.ai.fin }
-    Add-Line ("| {0} {1} | {2} | {3}番（{4}） | {5}番（{6}） | {7} |" -f $r.race, $r.name, $r.stage, $r.sys.h, $s, $r.ai.h, $i, ("$($r.o.ai.changed)" -replace '[\r\n|]', ' '))
+  foreach ($r in $set) {
+    $why = $r.why -replace '[\r\n|]', ' '; if ($why.Length -gt 80) { $why = $why.Substring(0, 80) + "…" }
+    Add-Line ("| {0} {1} | {2} | {3}番（{4}） | {5}番（{6}） | {7} |" -f $r.race, $r.name, $r.stage, $r.sys.h, (Fin-Text $r.sys), $r.pick.h, (Fin-Text $r.pick), $why)
   }
 }
+Add-Line "予想の比較（発走前に保存したものだけ）。馬連流しは本命から相手（最大3頭）へ。レース数が少ないうちは、偶然で大きく上下します。"
+Add-Line "ハヤト＝ハヤトに聞いて保存された予想（本番そのもの。1番人気は朝の時点）。AI自動＝PCの予約で記録した予想（1番人気はAIが予想した時点）。2つはレースが違うので、表どうしの数字は比べません。"
+if ($hayNote) { Add-Line $hayNote }
+if ($late) { Add-Line ("ハヤトの記録のうち、発走後に保存された {0}レースは数えていません。" -f $late) }
+Add-Section "ハヤト" "ハヤト" $hrows $hwaiting
+Add-Section "AI自動" "AI自動" $rows $waiting
 [IO.File]::WriteAllText((Join-Path $wk "AI_累計.md"), $md.ToString(), (New-Object Text.UTF8Encoding($true)))
-Write-Output ("weekend\AI_累計.md を作りました（答え合わせ済み {0}・結果待ち {1}）" -f $rows.Count, $waiting)
+Write-Output ("weekend\AI_累計.md を作りました（ハヤト：済み{0}・待ち{1}／AI自動：済み{2}・待ち{3}）{4}" -f $hrows.Count, $hwaiting, $rows.Count, $waiting, $hayNote)
