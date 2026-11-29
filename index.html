@@ -1873,11 +1873,12 @@ function jugglerTools() {
     description: "ジャグラーの設定予想（BIGディッパー木場店・トーヨーホール木場駅前店）を返す。" +
       "what=today：今日の予想（ルールで選んだ台と、AI考察の本命・対抗・押さえの台、根拠、前日G数・差枚）。" +
       "what=score：予想の成績（直近7・14・28日の高設定割合と店の平均、AI考察の成績）。" +
-      "what=result：答え合わせ（直近の日ごとに、予想した台が実際に高設定だったか。AI考察の台は台ごとの結果つき）。",
+      "what=result：答え合わせ（直近の日ごとに、予想した台が実際に高設定だったか。AI考察の台は台ごとの結果つき）。" +
+      "what=howto：予想の作り方（設定をどう推測しているか、ルールの見つけ方、AI考察の作り方、毎月見直している店長のクセ）。",
     input_schema: {
       type: "object",
       properties: {
-        what: { type: "string", enum: ["today", "score", "result"], description: "today=今日の予想、score=予想の成績（期間の平均）、result=日ごとの答え合わせ" },
+        what: { type: "string", enum: ["today", "score", "result", "howto"], description: "today=今日の予想、score=予想の成績（期間の平均）、result=日ごとの答え合わせ、howto=予想の作り方・店長のクセ" },
         days: { type: "integer", description: "result のとき、何日分さかのぼるか（1〜14、ふつうは3）" },
         store: { type: "string", enum: ["BIG", "トーヨー", ""], description: "店を絞るとき。空なら両方" },
       },
@@ -1891,6 +1892,7 @@ function jugglerPromptSection() {
   return "\n\n# ジャグラーの設定予想\n" +
     "- ジャグラーの設定・おすすめ台・どの台が入りそうかを聞かれたら、juggler_today（what=today）で今日の予想を取ってから答える。「昨日の予想はどうだった」「当たった？」など日ごとの結果は what=result（昨日だけなら days=1）、期間全体の成績は what=score。\n" +
     "- 答え合わせでは、AI考察の本命・対抗・押さえのうち当たった台（当）と外れた台を台番で言い、ルールの台の結果と店全体の平均もひとこと添える。結果は前日の朝に出した予想と、その日のデータからの推定で、判定不可（3000G以下）の台は数に入れない。\n" +
+    "- 「何を基準に予想してるの」「どうやって設定を判断してるの」「店長のクセは」など、予想の仕組みや理由を聞かれたら what=howto で取ってから、専門用語を使わずに答える。ポイントは3つ：①本当の設定は分からないので、BIG・REG・ブドウの回数から『設定4以上の見込み』を出し、60%以上を高設定っぽいとする（3000G以下は判断しない）、②ルールは、末尾・機種まるごと・据え置きなどの候補を過去データで全部試し、何度も繰り返しているものだけ残す（毎日自動で作り直す）、③AI考察は、台ごとの最近の並びや店長のクセを読んで、お店の目線で選ぶ判断。店長のクセは毎月1日に自動で見直している（見直した日も言える）。聞かれた店の『店長のクセ』を数字つきで1〜3個添える。長くなりすぎないよう、まず要点を短く言い、詳しく聞かれたら続きを話す。\n" +
     "- 予想はボスの予想システムが毎朝作ったもの。「ルールの台」は過去データで何度も繰り返している店の入れ方に当てはまる台、「AI考察の台」は Claude がデータを読んで選んだ広めの候補。分けて伝える。\n" +
     "- 記号（◎○△）は読み上げで聞き取りにくいので、本命・対抗・押さえと言葉で言う。台番と機種名、根拠を短く添える。\n" +
     "- 正直に：BIGディッパー木場店は予想が店の平均を上回っているが、トーヨーホール木場駅前店はまだ平均並みで読めていない。確実ではないと一言添える（言いすぎない）。\n" +
@@ -1899,7 +1901,7 @@ function jugglerPromptSection() {
 async function runJugglerTool(input = {}) {
   try {
     if (!settings.jugglerUrl) throw new Error("ジャグラー予想の URL が設定されていません");
-    const q = new URLSearchParams({ action: ["score", "result"].includes(input.what) ? input.what : "today" });
+    const q = new URLSearchParams({ action: ["score", "result", "howto"].includes(input.what) ? input.what : "today" });
     if (input.what === "result") q.set("days", String(Math.min(Math.max(Number(input.days) || 3, 1), 14)));
     if (input.store === "BIG") q.set("store", "BIG");
     if (input.store === "トーヨー") q.set("store", "トーヨー");
