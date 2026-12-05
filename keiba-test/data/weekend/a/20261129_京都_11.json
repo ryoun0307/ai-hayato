@@ -1,0 +1,196 @@
+{
+    "race":  {
+                 "date":  "20261129",
+                 "venue":  "京都",
+                 "race_no":  11,
+                 "name":  "オータムリーフステークス"
+             },
+    "results":  [
+                    {
+                        "number":  10,
+                        "name":  "ルークススペイ",
+                        "finish":  "1",
+                        "time":  "1:23.2",
+                        "margin":  "",
+                        "corner":  "5-4",
+                        "last3f":  "36.5",
+                        "popularity":  1
+                    },
+                    {
+                        "number":  9,
+                        "name":  "シゲルショウグン",
+                        "finish":  "2",
+                        "time":  "1:23.2",
+                        "margin":  "アタマ",
+                        "corner":  "7-5",
+                        "last3f":  "36.2",
+                        "popularity":  6
+                    },
+                    {
+                        "number":  11,
+                        "name":  "ニシキギミッチー",
+                        "finish":  "3",
+                        "time":  "1:23.5",
+                        "margin":  "１ 3/4",
+                        "corner":  "12-11",
+                        "last3f":  "36.0",
+                        "popularity":  2
+                    },
+                    {
+                        "number":  7,
+                        "name":  "アスクアイルビゼア",
+                        "finish":  "4",
+                        "time":  "1:24.0",
+                        "margin":  "３",
+                        "corner":  "7-8",
+                        "last3f":  "36.9",
+                        "popularity":  5
+                    },
+                    {
+                        "number":  5,
+                        "name":  "メイクアリープ",
+                        "finish":  "5",
+                        "time":  "1:24.5",
+                        "margin":  "３",
+                        "corner":  "10-11",
+                        "last3f":  "37.1",
+                        "popularity":  11
+                    },
+                    {
+                        "number":  2,
+                        "name":  "ヒルノドゴール",
+                        "finish":  "6",
+                        "time":  "1:24.7",
+                        "margin":  "１ 1/4",
+                        "corner":  "10-5",
+                        "last3f":  "37.4",
+                        "popularity":  8
+                    },
+                    {
+                        "number":  3,
+                        "name":  "マルガイ ノーブルロジャー",
+                        "finish":  "7",
+                        "time":  "1:24.9",
+                        "margin":  "１",
+                        "corner":  "9-8",
+                        "last3f":  "37.8",
+                        "popularity":  3
+                    },
+                    {
+                        "number":  1,
+                        "name":  "マルガイ エコロアゼル",
+                        "finish":  "8",
+                        "time":  "1:25.1",
+                        "margin":  "１",
+                        "corner":  "1-1",
+                        "last3f":  "39.3",
+                        "popularity":  7
+                    },
+                    {
+                        "number":  12,
+                        "name":  "スリーピース ブリンカー着用",
+                        "finish":  "8",
+                        "time":  "1:25.1",
+                        "margin":  "同着",
+                        "corner":  "5-8",
+                        "last3f":  "38.3",
+                        "popularity":  10
+                    },
+                    {
+                        "number":  4,
+                        "name":  "マルチ ハワイアンタイム ブリンカー着用",
+                        "finish":  "10",
+                        "time":  "1:26.2",
+                        "margin":  "７",
+                        "corner":  "4-5",
+                        "last3f":  "39.7",
+                        "popularity":  4
+                    },
+                    {
+                        "number":  6,
+                        "name":  "スリールミニョン",
+                        "finish":  "11",
+                        "time":  "1:26.3",
+                        "margin":  "１／２",
+                        "corner":  "3-2",
+                        "last3f":  "40.1",
+                        "popularity":  9
+                    },
+                    {
+                        "number":  8,
+                        "name":  "レアンダー",
+                        "finish":  "12",
+                        "time":  "1:27.0",
+                        "margin":  "４",
+                        "corner":  "2-2",
+                        "last3f":  "41.0",
+                        "popularity":  12
+                    }
+                ],
+    "payouts":  {
+                    "tansho":  [
+                                   {
+                                       "combo":  "10",
+                                       "yen":  370
+                                   }
+                               ],
+                    "fukusho":  [
+                                    {
+                                        "combo":  "10",
+                                        "yen":  150
+                                    },
+                                    {
+                                        "combo":  "9",
+                                        "yen":  370
+                                    },
+                                    {
+                                        "combo":  "11",
+                                        "yen":  160
+                                    }
+                                ],
+                    "wakuren":  [
+                                    {
+                                        "combo":  "7-7",
+                                        "yen":  4660
+                                    }
+                                ],
+                    "wide":  [
+                                 {
+                                     "combo":  "9-10",
+                                     "yen":  1490
+                                 },
+                                 {
+                                     "combo":  "10-11",
+                                     "yen":  310
+                                 },
+                                 {
+                                     "combo":  "9-11",
+                                     "yen":  760
+                                 }
+                             ],
+                    "umaren":  [
+                                   {
+                                       "combo":  "9-10",
+                                       "yen":  4400
+                                   }
+                               ],
+                    "umatan":  [
+                                   {
+                                       "combo":  "10-9",
+                                       "yen":  8810
+                                   }
+                               ],
+                    "sanrenpuku":  [
+                                       {
+                                           "combo":  "9-10-11",
+                                           "yen":  4440
+                                       }
+                                   ],
+                    "sanrentan":  [
+                                      {
+                                          "combo":  "10-9-11",
+                                          "yen":  32820
+                                      }
+                                  ]
+                }
+}

@@ -1,0 +1,31 @@
+**********************
+PowerShell transcript start
+Start time: 20261205070726
+Username: runnervmadfh8\runneradmin
+RunAs User: runnervmadfh8\runneradmin
+Configuration Name: 
+Machine: runnervmadfh8 (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\4048a761-75f7-4d8c-a1ad-d3d699581343.ps1'
+Process ID: 9040
+PSVersion: 7.6.10
+PSEdition: Core
+GitCommitId: 7.6.10
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+run: event=schedule date=20261205 hour=16 force=False
+From https://github.com/ryoun0307/ai-hayato
+ * branch            gha-results -> FETCH_HEAD
+ * [new branch]      gha-results -> origin/gha-results
+Preparing worktree (detached HEAD 465163d)
+HEAD is now at 465163d trial result 12/05 13:18
+12/05 16:07:55 結果を集めます：20261205
+12/05 16:15:45 答え合わせ：12レース → weekend\結果_20261205.md
+**********************
+PowerShell transcript end
+End time: 20261205161546
+**********************

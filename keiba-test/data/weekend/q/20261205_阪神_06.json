@@ -1,0 +1,207 @@
+{
+    "race":  {
+                 "date":  "20261205",
+                 "venue":  "阪神",
+                 "race_no":  6,
+                 "day_label":  "2026年12月5日（土曜） 5回阪神1日",
+                 "start_time":  "12時40分",
+                 "name":  "メイクデビュー阪神",
+                 "category":  "2歳",
+                 "class":  "新馬",
+                 "rule":  "[指定]",
+                 "weight_rule":  "馬齢",
+                 "course":  "コース： 1,200 メートル （ダート・右）",
+                 "track_condition":  "天候:晴 ダート:稍重"
+             },
+    "horses":  [
+                   {
+                       "number":  6,
+                       "frame":  "6",
+                       "name":  "モズノブリン",
+                       "jra_id":  "pw01dud002024101812/5B",
+                       "sex_age":  "牡2",
+                       "weight_carried":  "56.0",
+                       "jockey":  "西村 淳也",
+                       "trainer":  "牧浦 充徳",
+                       "sire":  "モズアスコット",
+                       "dam":  "モズワッショイ",
+                       "damsire":  "サウスヴィグラス",
+                       "past_runs":  [
+
+                                     ],
+                       "final":  {
+                                     "body_weight":  454,
+                                     "body_weight_diff":  "初出走",
+                                     "popularity":  1
+                                 }
+                   },
+                   {
+                       "number":  2,
+                       "frame":  "2",
+                       "name":  "ニホンピロブルース",
+                       "jra_id":  "pw01dud002024104421/01",
+                       "sex_age":  "牡2",
+                       "weight_carried":  "56.0",
+                       "jockey":  "川須 栄彦",
+                       "trainer":  "中尾 秀正",
+                       "sire":  "モーニン",
+                       "dam":  "ニホンピロクリーク",
+                       "damsire":  "ブラックタイド",
+                       "past_runs":  [
+
+                                     ],
+                       "final":  {
+                                     "body_weight":  458,
+                                     "body_weight_diff":  "初出走",
+                                     "popularity":  6
+                                 }
+                   },
+                   {
+                       "number":  7,
+                       "frame":  "7",
+                       "name":  "ミネルヴァ",
+                       "jra_id":  "pw01dud002024104796/43",
+                       "sex_age":  "牝2",
+                       "weight_carried":  "55.0",
+                       "jockey":  "幸 英明",
+                       "trainer":  "宮地 貴稔",
+                       "sire":  "サンライズソア",
+                       "dam":  "ミルフィリア",
+                       "damsire":  "ルーラーシップ",
+                       "past_runs":  [
+
+                                     ],
+                       "final":  {
+                                     "body_weight":  494,
+                                     "body_weight_diff":  "初出走",
+                                     "popularity":  3
+                                 }
+                   },
+                   {
+                       "number":  1,
+                       "frame":  "1",
+                       "name":  "ホーショプレート",
+                       "jra_id":  "pw01dud002024103503/09",
+                       "sex_age":  "牡2",
+                       "weight_carried":  "56.0",
+                       "jockey":  "池添 謙一",
+                       "trainer":  "本田 優",
+                       "sire":  "ミッキーアイル",
+                       "dam":  "アルテーロ",
+                       "damsire":  "ハービンジャー",
+                       "past_runs":  [
+
+                                     ],
+                       "final":  {
+                                     "body_weight":  462,
+                                     "body_weight_diff":  "初出走",
+                                     "popularity":  2
+                                 }
+                   },
+                   {
+                       "number":  3,
+                       "frame":  "3",
+                       "name":  "ガリー",
+                       "jra_id":  "pw01dud002024100707/6A",
+                       "sex_age":  "牝2",
+                       "weight_carried":  "55.0",
+                       "jockey":  "国分 優作",
+                       "trainer":  "畑端 省吾",
+                       "sire":  "Masar",
+                       "dam":  "ワディ",
+                       "damsire":  "パイロ",
+                       "past_runs":  [
+
+                                     ],
+                       "final":  {
+                                     "body_weight":  446,
+                                     "body_weight_diff":  "初出走",
+                                     "popularity":  7
+                                 }
+                   },
+                   {
+                       "number":  5,
+                       "frame":  "5",
+                       "name":  "エイシンヌケコージ",
+                       "jra_id":  "pw01dud002024108070/D6",
+                       "sex_age":  "牡2",
+                       "weight_carried":  "54.0",
+                       "jockey":  "△ 柴田 裕一郎",
+                       "trainer":  "中尾 秀正",
+                       "sire":  "エーシントップ",
+                       "dam":  "エイシンテースティ",
+                       "damsire":  "ダイワメジャー",
+                       "past_runs":  [
+
+                                     ],
+                       "final":  {
+                                     "body_weight":  476,
+                                     "body_weight_diff":  "初出走",
+                                     "popularity":  8
+                                 }
+                   },
+                   {
+                       "number":  8,
+                       "frame":  "8",
+                       "name":  "モグモグモグ",
+                       "jra_id":  "pw01dud002024108202/AE",
+                       "sex_age":  "牝2",
+                       "weight_carried":  "55.0",
+                       "jockey":  "松若 風馬",
+                       "trainer":  "東田 明士",
+                       "sire":  "ルーラーシップ",
+                       "dam":  "キミニオクル",
+                       "damsire":  "メイショウボーラー",
+                       "past_runs":  [
+
+                                     ],
+                       "final":  {
+                                     "body_weight":  444,
+                                     "body_weight_diff":  "初出走",
+                                     "popularity":  4
+                                 }
+                   },
+                   {
+                       "number":  4,
+                       "frame":  "4",
+                       "name":  "ワンライトガール",
+                       "jra_id":  "pw01dud002024103917/A9",
+                       "sex_age":  "牝2",
+                       "weight_carried":  "54.0",
+                       "jockey":  "☆ 田山 旺佑",
+                       "trainer":  "茶木 太樹",
+                       "sire":  "ヘニーヒューズ",
+                       "dam":  "ファーストチェア",
+                       "damsire":  "ジャングルポケット",
+                       "past_runs":  [
+
+                                     ],
+                       "final":  {
+                                     "body_weight":  448,
+                                     "body_weight_diff":  "初出走",
+                                     "popularity":  5
+                                 }
+                   },
+                   {
+                       "number":  9,
+                       "frame":  "8",
+                       "name":  "タガノビハール",
+                       "jra_id":  "pw01dud002024103378/56",
+                       "sex_age":  "牝2",
+                       "weight_carried":  "55.0",
+                       "jockey":  "角田 大和",
+                       "trainer":  "千田 輝彦",
+                       "sire":  "マテラスカイ",
+                       "dam":  "タガノカピート",
+                       "damsire":  "ケイムホーム",
+                       "past_runs":  [
+
+                                     ],
+                       "final":  {
+                                     "body_weight":  468,
+                                     "body_weight_diff":  "初出走",
+                                     "popularity":  9
+                                 }
+                   }
+               ]
+}

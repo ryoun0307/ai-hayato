@@ -1,0 +1,263 @@
+{
+    "race":  {
+                 "date":  "20261205",
+                 "venue":  "阪神",
+                 "race_no":  8,
+                 "day_label":  "2026年12月5日（土曜） 5回阪神1日",
+                 "start_time":  "13時45分",
+                 "name":  "さざんか賞",
+                 "category":  "2歳",
+                 "class":  "1勝クラス",
+                 "rule":  "（混合）（特指）",
+                 "weight_rule":  "馬齢",
+                 "course":  "コース： 1,200 メートル （芝・右）",
+                 "track_condition":  "天候:晴 芝:良"
+             },
+    "horses":  [
+                   {
+                       "number":  3,
+                       "frame":  "3",
+                       "name":  "ウォータージェード",
+                       "jra_id":  "pw01dud002024102791/26",
+                       "sex_age":  "牡2",
+                       "weight_carried":  "56.0",
+                       "jockey":  "松若 風馬",
+                       "trainer":  "藤野 健太",
+                       "sire":  "ウォータービルド",
+                       "dam":  "ウォーターエデン",
+                       "damsire":  "ハービンジャー",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261017",
+                                             "venue":  "京都",
+                                             "race":  "2歳未勝利",
+                                             "distance":  "芝1200",
+                                             "going":  "良",
+                                             "heads":  11,
+                                             "popularity":  4,
+                                             "finish":  "1",
+                                             "jockey":  "松若 風馬",
+                                             "weight":  "56.0",
+                                             "body_weight":  "454",
+                                             "time":  "1:08.5",
+                                             "winner":  "(コルベータ)"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  456,
+                                     "body_weight_diff":  "+2",
+                                     "popularity":  1
+                                 }
+                   },
+                   {
+                       "number":  2,
+                       "frame":  "2",
+                       "name":  "ミハテヌユメ",
+                       "jra_id":  "pw01dud002024104759/5C",
+                       "sex_age":  "牝2",
+                       "weight_carried":  "55.0",
+                       "jockey":  "松山 弘平",
+                       "trainer":  "前川 恭子",
+                       "sire":  "カラヴァッジオ",
+                       "dam":  "ロマンチックキス",
+                       "damsire":  "ルーラーシップ",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261121",
+                                             "venue":  "京都",
+                                             "race":  "秋明菊賞",
+                                             "distance":  "芝1400",
+                                             "going":  "良",
+                                             "heads":  7,
+                                             "popularity":  4,
+                                             "finish":  "3",
+                                             "jockey":  "田口 貫太",
+                                             "weight":  "55.0",
+                                             "body_weight":  "414",
+                                             "time":  "1:22.6",
+                                             "winner":  "カレンハウ"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  410,
+                                     "body_weight_diff":  "-4",
+                                     "popularity":  4
+                                 }
+                   },
+                   {
+                       "number":  1,
+                       "frame":  "1",
+                       "name":  "ゴールドショーマン",
+                       "jra_id":  "pw01dud002024100628/CC",
+                       "sex_age":  "牡2",
+                       "weight_carried":  "56.0",
+                       "jockey":  "岩田 望来",
+                       "trainer":  "高橋 一哉",
+                       "sire":  "サトノクラウン",
+                       "dam":  "ヒバリ",
+                       "damsire":  "エピファネイア",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261108",
+                                             "venue":  "福島",
+                                             "race":  "2歳未勝利",
+                                             "distance":  "芝1200",
+                                             "going":  "稍重",
+                                             "heads":  16,
+                                             "popularity":  4,
+                                             "finish":  "1",
+                                             "jockey":  "森田 誠也",
+                                             "weight":  "53.0",
+                                             "body_weight":  "416",
+                                             "time":  "1:10.7",
+                                             "winner":  "(フォンターナドーロ)"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  416,
+                                     "body_weight_diff":  "0",
+                                     "popularity":  2
+                                 }
+                   },
+                   {
+                       "number":  7,
+                       "frame":  "7",
+                       "name":  "ヒメハッカ",
+                       "jra_id":  "pw01dud002024106985/00",
+                       "sex_age":  "牝2",
+                       "weight_carried":  "55.0",
+                       "jockey":  "C.デムーロ",
+                       "trainer":  "寺島 良",
+                       "sire":  "ホットロッドチャーリー",
+                       "dam":  "カイカヨソウ",
+                       "damsire":  "ティンバーカントリー",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261011",
+                                             "venue":  "京都",
+                                             "race":  "2歳新馬",
+                                             "distance":  "ダ1400",
+                                             "going":  "良",
+                                             "heads":  16,
+                                             "popularity":  6,
+                                             "finish":  "1",
+                                             "jockey":  "松山 弘平",
+                                             "weight":  "55.0",
+                                             "body_weight":  "442",
+                                             "time":  "1:25.2",
+                                             "winner":  "(ペプチドカトレア)"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  434,
+                                     "body_weight_diff":  "-8",
+                                     "popularity":  3
+                                 }
+                   },
+                   {
+                       "number":  6,
+                       "frame":  "6",
+                       "name":  "タケル",
+                       "jra_id":  "pw01dud002024103332/64",
+                       "sex_age":  "牡2",
+                       "weight_carried":  "56.0",
+                       "jockey":  "西村 淳也",
+                       "trainer":  "河嶋 宏樹",
+                       "sire":  "ビッグアーサー",
+                       "dam":  "クレイジーキルト",
+                       "damsire":  "ディープインパクト",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261114",
+                                             "venue":  "福島",
+                                             "race":  "2歳未勝利",
+                                             "distance":  "芝1200",
+                                             "going":  "良",
+                                             "heads":  16,
+                                             "popularity":  9,
+                                             "finish":  "1",
+                                             "jockey":  "鮫島 克駿",
+                                             "weight":  "56.0",
+                                             "body_weight":  "480",
+                                             "time":  "1:10.1",
+                                             "winner":  "(アウアリイ)"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  490,
+                                     "body_weight_diff":  "+10",
+                                     "popularity":  5
+                                 }
+                   },
+                   {
+                       "number":  5,
+                       "frame":  "5",
+                       "name":  "アンミツ ブリンカー着用",
+                       "jra_id":  "pw01dud002024100614/F0",
+                       "sex_age":  "牝2",
+                       "weight_carried":  "55.0",
+                       "jockey":  "田山 旺佑",
+                       "trainer":  "杉山 佳明",
+                       "sire":  "タリスマニック",
+                       "dam":  "トーホウドルチェ",
+                       "damsire":  "サウスヴィグラス",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20260926",
+                                             "venue":  "中山",
+                                             "race":  "2歳未勝利",
+                                             "distance":  "ダ1200",
+                                             "going":  "重",
+                                             "heads":  13,
+                                             "popularity":  4,
+                                             "finish":  "1",
+                                             "jockey":  "小林 美駒",
+                                             "weight":  "53.0",
+                                             "body_weight":  "426",
+                                             "time":  "1:11.7",
+                                             "winner":  "(ハクタカ)"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  430,
+                                     "body_weight_diff":  "+4",
+                                     "popularity":  6
+                                 }
+                   },
+                   {
+                       "number":  4,
+                       "frame":  "4",
+                       "name":  "カクチ アオイイト",
+                       "jra_id":  "pw01dud002024108109/A2",
+                       "sex_age":  "牝2",
+                       "weight_carried":  "55.0",
+                       "jockey":  "飛田 愛斗",
+                       "trainer":  "池田 忠好",
+                       "sire":  "アレスバローズ",
+                       "dam":  "レッドランタン",
+                       "damsire":  "オレハマッテルゼ",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261107",
+                                             "venue":  "佐賀",
+                                             "race":  "2歳-2組",
+                                             "distance":  "ダ1400",
+                                             "going":  "稍重",
+                                             "heads":  7,
+                                             "popularity":  7,
+                                             "finish":  "5",
+                                             "jockey":  "後藤 武蔵",
+                                             "weight":  "51.0",
+                                             "body_weight":  "451",
+                                             "time":  "1:35.9",
+                                             "winner":  "ルベルグラン"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  438,
+                                     "body_weight_diff":  "-13",
+                                     "popularity":  7
+                                 }
+                   }
+               ]
+}

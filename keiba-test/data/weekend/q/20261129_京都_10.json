@@ -1,0 +1,473 @@
+{
+    "race":  {
+                 "date":  "20261129",
+                 "venue":  "京都",
+                 "race_no":  10,
+                 "day_label":  "2026年11月29日（日曜） 5回京都8日",
+                 "start_time":  "14時41分",
+                 "name":  "花園ステークス",
+                 "category":  "3歳以上",
+                 "class":  "3勝クラス",
+                 "rule":  "（混合）（特指）",
+                 "weight_rule":  "定量",
+                 "course":  "コース： 1,800 メートル （ダート・右）",
+                 "track_condition":  "天候:曇 ダート:良"
+             },
+    "horses":  [
+                   {
+                       "number":  12,
+                       "frame":  "8",
+                       "name":  "メイショウソウタ ブリンカー着用",
+                       "jra_id":  "pw01dud002021103263/32",
+                       "sex_age":  "牡5",
+                       "weight_carried":  "58.0",
+                       "jockey":  "田口 貫太",
+                       "trainer":  "岡田 稲男",
+                       "sire":  "ドレフォン",
+                       "dam":  "メイショウオウヒ",
+                       "damsire":  "マンハッタンカフェ",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261114",
+                                             "venue":  "京都",
+                                             "race":  "天橋立S",
+                                             "distance":  "ダ1800",
+                                             "going":  "良",
+                                             "heads":  10,
+                                             "popularity":  9,
+                                             "finish":  "8",
+                                             "jockey":  "菱田 裕二",
+                                             "weight":  "55.0",
+                                             "body_weight":  "536",
+                                             "time":  "1:52.6",
+                                             "winner":  "ヤマニンバロネス"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  526,
+                                     "body_weight_diff":  "-10",
+                                     "popularity":  5
+                                 }
+                   },
+                   {
+                       "number":  2,
+                       "frame":  "2",
+                       "name":  "ハリウッドブルース",
+                       "jra_id":  "pw01dud002021104514/D7",
+                       "sex_age":  "牡5",
+                       "weight_carried":  "58.0",
+                       "jockey":  "斎藤 新",
+                       "trainer":  "浜田 多実雄",
+                       "sire":  "カリフォルニアクローム",
+                       "dam":  "ハニーパイ",
+                       "damsire":  "サウスヴィグラス",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261123",
+                                             "venue":  "福島",
+                                             "race":  "奥羽S",
+                                             "distance":  "ダ1700",
+                                             "going":  "稍重",
+                                             "heads":  15,
+                                             "popularity":  13,
+                                             "finish":  "8",
+                                             "jockey":  "斎藤 新",
+                                             "weight":  "58.0",
+                                             "body_weight":  "478",
+                                             "time":  "1:44.3",
+                                             "winner":  "ジェイエルモーダル"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  476,
+                                     "body_weight_diff":  "-2",
+                                     "popularity":  9
+                                 }
+                   },
+                   {
+                       "number":  6,
+                       "frame":  "5",
+                       "name":  "タガノエルー",
+                       "jra_id":  "pw01dud002023104324/9D",
+                       "sex_age":  "牡3",
+                       "weight_carried":  "56.0",
+                       "jockey":  "秋山 稔樹",
+                       "trainer":  "宮 徹",
+                       "sire":  "モズアスコット",
+                       "dam":  "タガノバトラ",
+                       "damsire":  "フレンチデピュティ",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261101",
+                                             "venue":  "京都",
+                                             "race":  "愛宕特別",
+                                             "distance":  "ダ1800",
+                                             "going":  "稍重",
+                                             "heads":  10,
+                                             "popularity":  2,
+                                             "finish":  "1",
+                                             "jockey":  "秋山 稔樹",
+                                             "weight":  "56.0",
+                                             "body_weight":  "464",
+                                             "time":  "1:51.1",
+                                             "winner":  "(ビルンバウム)"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  472,
+                                     "body_weight_diff":  "+8",
+                                     "popularity":  1
+                                 }
+                   },
+                   {
+                       "number":  7,
+                       "frame":  "5",
+                       "name":  "ゴッドエスパーダ",
+                       "jra_id":  "pw01dud002022106186/D3",
+                       "sex_age":  "牡4",
+                       "weight_carried":  "58.0",
+                       "jockey":  "角田 大和",
+                       "trainer":  "角田 晃一",
+                       "sire":  "レイデオロ",
+                       "dam":  "キョウワゼノビア",
+                       "damsire":  "ハーツクライ",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20260927",
+                                             "venue":  "阪神",
+                                             "race":  "堺ステークス",
+                                             "distance":  "ダ1800",
+                                             "going":  "良",
+                                             "heads":  12,
+                                             "popularity":  4,
+                                             "finish":  "4",
+                                             "jockey":  "角田 大和",
+                                             "weight":  "58.0",
+                                             "body_weight":  "504",
+                                             "time":  "1:52.9",
+                                             "winner":  "ショウナンバンライ"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  498,
+                                     "body_weight_diff":  "-6",
+                                     "popularity":  2
+                                 }
+                   },
+                   {
+                       "number":  11,
+                       "frame":  "7",
+                       "name":  "ハギノコラソン",
+                       "jra_id":  "pw01dud002022100439/D5",
+                       "sex_age":  "牝4",
+                       "weight_carried":  "56.0",
+                       "jockey":  "今村 聖奈",
+                       "trainer":  "寺島 良",
+                       "sire":  "ミッキーアイル",
+                       "dam":  "ハギノセゾン",
+                       "damsire":  "シンボリクリスエス",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261011",
+                                             "venue":  "京都",
+                                             "race":  "3歳上2勝クラス",
+                                             "distance":  "ダ1800",
+                                             "going":  "良",
+                                             "heads":  16,
+                                             "popularity":  9,
+                                             "finish":  "1",
+                                             "jockey":  "今村 聖奈",
+                                             "weight":  "54.0",
+                                             "body_weight":  "480",
+                                             "time":  "1:52.6",
+                                             "winner":  "(エアニゲラ)"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  480,
+                                     "body_weight_diff":  "0",
+                                     "popularity":  6
+                                 }
+                   },
+                   {
+                       "number":  8,
+                       "frame":  "6",
+                       "name":  "スマートケープ",
+                       "jra_id":  "pw01dud002020102187/72",
+                       "sex_age":  "牝6",
+                       "weight_carried":  "56.0",
+                       "jockey":  "吉田 隼人",
+                       "trainer":  "辻野 泰之",
+                       "sire":  "シニスターミニスター",
+                       "dam":  "スマートノエル",
+                       "damsire":  "ヴァーミリアン",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261017",
+                                             "venue":  "京都",
+                                             "race":  "トルマリンS",
+                                             "distance":  "ダ1800",
+                                             "going":  "良",
+                                             "heads":  15,
+                                             "popularity":  9,
+                                             "finish":  "9",
+                                             "jockey":  "田山 旺佑",
+                                             "weight":  "56.0",
+                                             "body_weight":  "520",
+                                             "time":  "1:51.8",
+                                             "winner":  "マジックローズ"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  504,
+                                     "body_weight_diff":  "-16",
+                                     "popularity":  7
+                                 }
+                   },
+                   {
+                       "number":  3,
+                       "frame":  "3",
+                       "name":  "キングブルー ブリンカー着用",
+                       "jra_id":  "pw01dud002021104176/59",
+                       "sex_age":  "牡5",
+                       "weight_carried":  "58.0",
+                       "jockey":  "幸 英明",
+                       "trainer":  "四位 洋文",
+                       "sire":  "ロードカナロア",
+                       "dam":  "ルルパンブルー",
+                       "damsire":  "ジャングルポケット",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261114",
+                                             "venue":  "京都",
+                                             "race":  "天橋立S",
+                                             "distance":  "ダ1800",
+                                             "going":  "良",
+                                             "heads":  10,
+                                             "popularity":  8,
+                                             "finish":  "9",
+                                             "jockey":  "岩田 望来",
+                                             "weight":  "55.0",
+                                             "body_weight":  "494",
+                                             "time":  "1:53.2",
+                                             "winner":  "ヤマニンバロネス"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  488,
+                                     "body_weight_diff":  "-6",
+                                     "popularity":  4
+                                 }
+                   },
+                   {
+                       "number":  1,
+                       "frame":  "1",
+                       "name":  "ゴールドダイアー",
+                       "jra_id":  "pw01dud002022103538/60",
+                       "sex_age":  "牡4",
+                       "weight_carried":  "58.0",
+                       "jockey":  "浜中 俊",
+                       "trainer":  "平田 修",
+                       "sire":  "ゴールドドリーム",
+                       "dam":  "ニューコローラ",
+                       "damsire":  "New Approach",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20260516",
+                                             "venue":  "京都",
+                                             "race":  "上賀茂S",
+                                             "distance":  "ダ1900",
+                                             "going":  "良",
+                                             "heads":  15,
+                                             "popularity":  11,
+                                             "finish":  "15",
+                                             "jockey":  "幸 英明",
+                                             "weight":  "58.0",
+                                             "body_weight":  "494",
+                                             "time":  "2:00.3",
+                                             "winner":  "ヒルノハンブルク"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  482,
+                                     "body_weight_diff":  "-12",
+                                     "popularity":  10
+                                 }
+                   },
+                   {
+                       "number":  9,
+                       "frame":  "6",
+                       "name":  "ゲキザル ブリンカー着用",
+                       "jra_id":  "pw01dud002019102102/34",
+                       "sex_age":  "牡7",
+                       "weight_carried":  "58.0",
+                       "jockey":  "藤懸 貴志",
+                       "trainer":  "青木 孝文",
+                       "sire":  "ザファクター",
+                       "dam":  "トゥモローズライト",
+                       "damsire":  "アフリート",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261122",
+                                             "venue":  "京都",
+                                             "race":  "西陣S",
+                                             "distance":  "ダ1400",
+                                             "going":  "良",
+                                             "heads":  14,
+                                             "popularity":  10,
+                                             "finish":  "11",
+                                             "jockey":  "小林 脩斗",
+                                             "weight":  "58.0",
+                                             "body_weight":  "478",
+                                             "time":  "1:25.0",
+                                             "winner":  "ジョディーズマロン"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  478,
+                                     "body_weight_diff":  "0",
+                                     "popularity":  8
+                                 }
+                   },
+                   {
+                       "number":  4,
+                       "frame":  "4",
+                       "name":  "マンオブザマッチ",
+                       "jra_id":  "pw01dud002022101677/80",
+                       "sex_age":  "牡4",
+                       "weight_carried":  "58.0",
+                       "jockey":  "鮫島 克駿",
+                       "trainer":  "高橋 義忠",
+                       "sire":  "ファインニードル",
+                       "dam":  "パテントジョイ",
+                       "damsire":  "Pivotal",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261123",
+                                             "venue":  "福島",
+                                             "race":  "奥羽S",
+                                             "distance":  "ダ1700",
+                                             "going":  "稍重",
+                                             "heads":  15,
+                                             "popularity":  14,
+                                             "finish":  "7",
+                                             "jockey":  "秋山 稔樹",
+                                             "weight":  "58.0",
+                                             "body_weight":  "490",
+                                             "time":  "1:44.3",
+                                             "winner":  "ジェイエルモーダル"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  492,
+                                     "body_weight_diff":  "+2",
+                                     "popularity":  13
+                                 }
+                   },
+                   {
+                       "number":  13,
+                       "frame":  "8",
+                       "name":  "メイショウオーロラ",
+                       "jra_id":  "pw01dud002020101209/1A",
+                       "sex_age":  "牝6",
+                       "weight_carried":  "56.0",
+                       "jockey":  "菱田 裕二",
+                       "trainer":  "本田 優",
+                       "sire":  "ホッコータルマエ",
+                       "dam":  "エンパイアガール",
+                       "damsire":  "エンパイアメーカー",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261017",
+                                             "venue":  "京都",
+                                             "race":  "トルマリンS",
+                                             "distance":  "ダ1800",
+                                             "going":  "良",
+                                             "heads":  15,
+                                             "popularity":  11,
+                                             "finish":  "6",
+                                             "jockey":  "菱田 裕二",
+                                             "weight":  "56.0",
+                                             "body_weight":  "530",
+                                             "time":  "1:51.4",
+                                             "winner":  "マジックローズ"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  520,
+                                     "body_weight_diff":  "-10",
+                                     "popularity":  12
+                                 }
+                   },
+                   {
+                       "number":  10,
+                       "frame":  "7",
+                       "name":  "ロードヴォイジャー ブリンカー着用",
+                       "jra_id":  "pw01dud002022101821/E0",
+                       "sex_age":  "牡4",
+                       "weight_carried":  "58.0",
+                       "jockey":  "西村 淳也",
+                       "trainer":  "坂口 智康",
+                       "sire":  "サトノアラジン",
+                       "dam":  "ラクテウスオルビス",
+                       "damsire":  "ホワイトマズル",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20260808",
+                                             "venue":  "中京",
+                                             "race":  "三河S",
+                                             "distance":  "ダ1800",
+                                             "going":  "良",
+                                             "heads":  8,
+                                             "popularity":  1,
+                                             "finish":  "8",
+                                             "jockey":  "西村 淳也",
+                                             "weight":  "58.0",
+                                             "body_weight":  "514",
+                                             "time":  "1:54.3",
+                                             "winner":  "シンビリーブ"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  520,
+                                     "body_weight_diff":  "+6",
+                                     "popularity":  3
+                                 }
+                   },
+                   {
+                       "number":  5,
+                       "frame":  "4",
+                       "name":  "マルガイ アークドール",
+                       "jra_id":  "pw01dud002021110012/0E",
+                       "sex_age":  "牡5",
+                       "weight_carried":  "58.0",
+                       "jockey":  "岩田 康誠",
+                       "trainer":  "松永 幹夫",
+                       "sire":  "Golden Horn",
+                       "dam":  "L\u0027Arc",
+                       "damsire":  "Deep Impact",
+                       "past_runs":  [
+                                         {
+                                             "date":  "20261031",
+                                             "venue":  "京都",
+                                             "race":  "ハロウィンS",
+                                             "distance":  "ダ1900",
+                                             "going":  "稍重",
+                                             "heads":  16,
+                                             "popularity":  9,
+                                             "finish":  "10",
+                                             "jockey":  "武 豊",
+                                             "weight":  "58.0",
+                                             "body_weight":  "454",
+                                             "time":  "1:57.6",
+                                             "winner":  "ソルチェリア"
+                                         }
+                                     ],
+                       "final":  {
+                                     "body_weight":  450,
+                                     "body_weight_diff":  "-4",
+                                     "popularity":  11
+                                 }
+                   }
+               ]
+}
