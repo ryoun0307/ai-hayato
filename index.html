@@ -2049,6 +2049,7 @@ function wordsForSpeech(t) {
     .replace(/(\d)G(?![A-Za-zⅠ-Ⅻ])/g, "$1ゲーム")
     .replace(/(\d)R(?![A-Za-z])/g, "$1レース")
     .replace(/REG/g, "レギュラー")
+    .replace(/特日/g, "とくび") // お店の特別な日。ボスの呼び方（2026-12-07）
     .replace(/(\d)\s*[〜~～]\s*(\d)/g, "$1から$2")
     .replace(/[×✕]\s*(\d+(?:\.\d+)?)/g, "$1倍")
     .replace(/\s*[→⇒]\s*/g, "から、")
