@@ -259,7 +259,7 @@
   dialog::backdrop { background: rgba(0,0,0,.6); }
   dialog h2 { margin-top: 0; color: var(--red); }
   label { display: block; margin: 12px 0 4px; font-size: .9rem; }
-  dialog input, dialog select {
+  dialog input, dialog select, dialog textarea {
     width: 100%; padding: 8px 10px; border: 1px solid #c9b48a; border-radius: 6px;
     background: #fffaf0; font: inherit; color: inherit;
   }
@@ -642,6 +642,10 @@
   <input id="jugglerUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" autocapitalize="off" spellcheck="false">
   <div class="hint">入れると、ジャグラーの設定予想（BIGディッパー木場店・トーヨーホール木場駅前店の今日の予想と成績）をスプレッドシートから読んで答えます。</div>
 
+  <label for="speechDict" style="margin-top:18px">読み方の辞書</label>
+  <textarea id="speechDict" rows="4" placeholder="特日=とくび&#10;木場=きば" autocapitalize="off" spellcheck="false" style="resize:vertical;font-family:inherit"></textarea>
+  <div class="hint">ハヤトが読み間違える言葉を「言葉=よみ」の形で1行に1つ書くと、声に出すときだけその読み方にします（画面の文字はそのまま）。よく出る言葉（差枚・台番・稍重など）は最初から入っています。ここに書いたものが優先です。</div>
+
   <label style="margin-top:18px">ハヤトの記憶（<span id="memCount">0</span>件）</label>
   <div class="row">
     <input id="memoryOn" type="checkbox">
@@ -892,6 +896,7 @@ const settings = {
   mapsKey: store.get("mapsKey", ""),                          // Google マップ（Maps Embed API）のキー
   keibaUrl: store.get("keibaUrl", ""),                        // 競馬データ（GAS）の URL
   jugglerUrl: store.get("jugglerUrl", ""),                    // ジャグラー予想（GAS）の URL
+  speechDict: store.get("speechDict", ""),                    // 読み方の辞書（「言葉=よみ」を1行に1つ）
 };
 // 「おまかせ」を最初の設定にする（以前の版で保存されたモデルがあっても、一度だけ「おまかせ」に直す）
 if (store.get("modelAutoDefault", "") !== "done") {
@@ -2041,6 +2046,35 @@ function datesForSpeech(t) {
       /(馬連|馬単|ワイド|枠連|連複|連単|組み?合わせ|買い目)[^。\n]{0,20}$/.test(str.slice(Math.max(0, at - 24), at)) ? all : md(m, d))
     .replace(/日\s*[（(]([月火水木金土日])[）)]/g, "日、$1曜日");
 }
+// 業界の言葉など、読み上げが読み間違えやすい言葉（声に出すときだけ置きかえる）。設定の「読み方の辞書」が優先
+const SPEECH_DICT = {
+  // ジャグラー・パチスロ
+  "特日": "とくび", "差枚": "さまい", "台番": "だいばん", "末尾": "まつび", "全台系": "ぜんだいけい", "合算": "がっさん",
+  "据え置き": "すえおき", "高設定": "こうせってい", "低設定": "ていせってい", "設定判別": "せっていはんべつ", "機種": "きしゅ",
+  "単独": "たんどく", "設置台数": "せっちだいすう", "木場": "きば",
+  // 競馬
+  "稍重": "ややおも", "重馬場": "おもばば", "不良馬場": "ふりょうばば", "良馬場": "りょうばば", "斤量": "きんりょう",
+  "馬連": "うまれん", "馬単": "うまたん", "枠連": "わくれん", "三連複": "さんれんぷく", "三連単": "さんれんたん",
+  "3連複": "さんれんぷく", "3連単": "さんれんたん", "単勝": "たんしょう", "複勝": "ふくしょう", "連下": "れんした",
+  "単穴": "たんあな", "相手": "あいて", "逃げ馬": "にげうま", "差し馬": "さしうま", "先行": "せんこう", "追込": "おいこみ",
+  "上がり3F": "あがりさんハロン", "出走": "しゅっそう", "発走": "はっそう", "牝馬": "ひんば", "牡馬": "ぼば", "騸馬": "せんば",
+  "新馬": "しんば", "未勝利": "みしょうり", "重賞": "じゅうしょう", "乗り替わり": "のりかわり", "取消": "とりけし", "除外": "じょがい",
+};
+let readingCache = { src: null, re: null, map: null };
+function readingRule() {
+  const src = settings.speechDict || "";
+  if (readingCache.src !== src) {
+    const map = { ...SPEECH_DICT };
+    for (const line of src.split(/\r?\n/)) {
+      const m = line.match(/^\s*([^=＝]+?)\s*[=＝]\s*(.+?)\s*$/);
+      if (m) map[m[1]] = m[2];
+    }
+    const keys = Object.keys(map).sort((a, b) => b.length - a.length)
+      .map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    readingCache = { src, map, re: new RegExp(keys.join("|"), "g") };
+  }
+  return [readingCache.re, (w) => readingCache.map[w]];
+}
 function wordsForSpeech(t) {
   return datesForSpeech(t)
     .replace(/(?<!\d)([01]?\d|2[0-3])[:：]([0-5]\d)(?![\d.])/g, (_, h, m) => `${Number(h)}時` + (m === "00" ? "" : `${Number(m)}分`))
@@ -2049,7 +2083,7 @@ function wordsForSpeech(t) {
     .replace(/(\d)G(?![A-Za-zⅠ-Ⅻ])/g, "$1ゲーム")
     .replace(/(\d)R(?![A-Za-z])/g, "$1レース")
     .replace(/REG/g, "レギュラー")
-    .replace(/特日/g, "とくび") // お店の特別な日。ボスの呼び方（2026-12-07）
+    .replace(...readingRule())
     .replace(/(\d)\s*[〜~～]\s*(\d)/g, "$1から$2")
     .replace(/[×✕]\s*(\d+(?:\.\d+)?)/g, "$1倍")
     .replace(/\s*[→⇒]\s*/g, "から、")
@@ -2884,6 +2918,7 @@ function openSettings() {
   $("mapsKey").value = settings.mapsKey;
   $("keibaUrl").value = settings.keibaUrl;
   $("jugglerUrl").value = settings.jugglerUrl;
+  $("speechDict").value = settings.speechDict;
   renderUsage();
   setMemSyncNote(memSyncNote);
   renderMemories();
@@ -2984,6 +3019,8 @@ $("saveSettings").addEventListener("click", () => {
   if (!!newJuggler !== !!settings.jugglerUrl) resetConversation();
   settings.jugglerUrl = newJuggler;
   store.set("jugglerUrl", settings.jugglerUrl);
+  settings.speechDict = $("speechDict").value.trim();
+  store.set("speechDict", settings.speechDict);
   pullMemories(); // 合言葉や中継の URL が変わったかもしれないので、共有先の記憶を読み直す
   fishWarned = false;
   dlg.close();
